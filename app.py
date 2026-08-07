@@ -70,7 +70,7 @@ tabs = st.tabs(["Scatter", "Fold metrics", "Modality ablation", "About"])
 
 # ── scatter ──────────────────────────────────────────────────────────────────
 with tabs[0]:
-    st.subheader("Predicted vs chronological age")
+    st.header("Predicted vs chronological age")
     lo = float(min(preds["true_age"].min(), preds["pred"].min())) - 2
     hi = float(max(preds["true_age"].max(), preds["pred"].max())) + 2
     fig = px.scatter(
@@ -102,9 +102,29 @@ with tabs[0]:
     )
     fig.update_layout(
         height=540,
-        xaxis=dict(range=[lo, hi], scaleanchor="y", scaleratio=1),
-        yaxis=dict(range=[lo, hi]),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        xaxis=dict(
+            range=[lo, hi],
+            scaleanchor="y",
+            scaleratio=1,
+            tickfont=dict(size=16),
+            title=dict(font=dict(size=20), standoff=14),
+            automargin=True,
+        ),
+        yaxis=dict(
+            range=[lo, hi],
+            tickfont=dict(size=16),
+            title=dict(font=dict(size=20), standoff=14),
+            automargin=True,
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1,
+            font=dict(size=14),
+            title_font=dict(size=14),
+        ),
     )
     st.plotly_chart(fig, width="stretch")
 
