@@ -71,6 +71,21 @@ tabs = st.tabs(["Scatter", "Fold metrics", "Modality ablation", "About"])
 # ── scatter ──────────────────────────────────────────────────────────────────
 with tabs[0]:
     st.header("Predicted vs chronological age")
+    control_col = st.columns([1, 3])[0]
+    with control_col:
+        chart_font_size = st.slider(
+            "Chart text size",
+            min_value=12,
+            max_value=24,
+            value=16,
+            step=1,
+            help=(
+                "Adjusts axis ticks; axis titles are 4 px larger and the legend "
+                "is up to 2 px smaller."
+            ),
+        )
+    axis_title_size = chart_font_size + 4
+    legend_font_size = max(chart_font_size - 2, 12)
     lo = float(min(preds["true_age"].min(), preds["pred"].min())) - 2
     hi = float(max(preds["true_age"].max(), preds["pred"].max())) + 2
     fig = px.scatter(
@@ -106,14 +121,14 @@ with tabs[0]:
             range=[lo, hi],
             scaleanchor="y",
             scaleratio=1,
-            tickfont=dict(size=16),
-            title=dict(font=dict(size=20), standoff=14),
+            tickfont=dict(size=chart_font_size),
+            title=dict(font=dict(size=axis_title_size), standoff=14),
             automargin=True,
         ),
         yaxis=dict(
             range=[lo, hi],
-            tickfont=dict(size=16),
-            title=dict(font=dict(size=20), standoff=14),
+            tickfont=dict(size=chart_font_size),
+            title=dict(font=dict(size=axis_title_size), standoff=14),
             automargin=True,
         ),
         legend=dict(
@@ -122,8 +137,8 @@ with tabs[0]:
             y=1.02,
             xanchor="right",
             x=1,
-            font=dict(size=14),
-            title_font=dict(size=14),
+            font=dict(size=legend_font_size),
+            title_font=dict(size=legend_font_size),
         ),
     )
     st.plotly_chart(fig, width="stretch")
